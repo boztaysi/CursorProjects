@@ -1,0 +1,7 @@
+Generic single-database migration environment for Thesis Tracking.
+Database URL is taken from app.core.config (database_url_sync) in env.py.
+
+Windows/Anaconda (from project root):
+  python -m alembic upgrade head
+  python -m alembic revision --autogenerate -m "description"
+  python -m alembic history -v

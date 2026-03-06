@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Add Graduate – Graduate Tracking{% endblock %}
+{% block content %}
+<h1 class="mb-4">Add Graduate</h1>
+
+{% if errors %}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {% for e in errors %}
+    <li>{{ e }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="post" action="/web/graduates/add" class="needs-validation" novalidate>
+  <div class="mb-3">
+    <label for="full_name" class="form-label">Full name <span class="text-danger">*</span></label>
+    <input type="text" class="form-control" id="full_name" name="full_name" value="{{ full_name|default('') }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="birth_year" class="form-label">Birth year</label>
+    <input type="number" class="form-control" id="birth_year" name="birth_year" value="{{ birth_year|default('') }}" min="1900" max="2100">
+  </div>
+  <div class="mb-3">
+    <label for="orcid" class="form-label">ORCID</label>
+    <input type="text" class="form-control" id="orcid" name="orcid" value="{{ orcid|default('') }}">
+  </div>
+  <div class="mb-3">
+    <label for="linkedin_url" class="form-label">LinkedIn URL</label>
+    <input type="url" class="form-control" id="linkedin_url" name="linkedin_url" value="{{ linkedin_url|default('') }}">
+  </div>
+  <hr class="my-4">
+  <h5 class="mb-3">Education (optional)</h5>
+  <div class="mb-3">
+    <label for="program_id" class="form-label">Program</label>
+    <select class="form-select" id="program_id" name="program_id">
+      <option value="">— Select program —</option>
+      {% for p in programs %}
+      <option value="{{ p.id }}" {% if program_id|default('') == p.id|string %}selected{% endif %}>{{ p.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="graduation_year" class="form-label">Graduation year</label>
+    <input type="number" class="form-control" id="graduation_year" name="graduation_year" value="{{ graduation_year|default('') }}" min="1900" max="2100">
+  </div>
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary">Create Graduate</button>
+    <a href="/web/graduates" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}{% if thesis %}Tez Düzenle #{{ thesis.id }}{% else %}Yeni Tez Ekle{% endif %} – Graduate Tracking{% endblock %}
+{% block content %}
+<h1 class="mb-4">{% if thesis %}Tez Düzenle #{{ thesis.id }}{% else %}Yeni Tez Ekle{% endif %}</h1>
+
+{% if errors %}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {% for e in errors %}
+    <li>{{ e }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% if thesis %}
+<form method="post" action="/web/theses/{{ thesis.id }}/edit" class="needs-validation" novalidate>
+{% else %}
+<form method="post" action="{{ form_action|default('/web/theses/new') }}" class="needs-validation" novalidate>
+{% endif %}
+
+  {% if person_id_fixed is defined and person_id_fixed %}
+  <input type="hidden" name="person_id" value="{{ person_id_fixed }}">
+  {% elif thesis %}
+  <input type="hidden" name="person_id" value="{{ thesis.person_id }}">
+  {% else %}
+  <div class="mb-3">
+    <label for="person_id" class="form-label">Graduate <span class="text-danger">*</span></label>
+    <select class="form-select" id="person_id" name="person_id" required>
+      <option value="">— Select graduate —</option>
+      {% for p in people %}
+      <option value="{{ p.id }}" {% if person_id|default('')|string == p.id|string %}selected{% endif %}>{{ p.full_name or 'Person #' ~ p.id }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+
+  <div class="mb-3">
+    <label for="year" class="form-label">Year <span class="text-danger">*</span></label>
+    <input type="number" class="form-control" id="year" name="year" value="{{ year|default(thesis.year if thesis else '') }}" min="1900" max="2100" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="title_tr" class="form-label">Title (Turkish)</label>
+    <input type="text" class="form-control" id="title_tr" name="title_tr" value="{{ title_tr|default(thesis.title_tr if thesis else '') }}">
+  </div>
+
+  <div class="mb-3">
+    <label for="title_en" class="form-label">Title (English)</label>
+    <input type="text" class="form-control" id="title_en" name="title_en" value="{{ title_en|default(thesis.title_en if thesis else '') }}">
+  </div>
+
+  <div class="mb-3">
+    <label for="language" class="form-label">Language</label>
+    <input type="text" class="form-control" id="language" name="language" value="{{ language|default(thesis.language if thesis else '') }}">
+  </div>
+
+  <div class="mb-3">
+    <label for="thesis_type" class="form-label">Thesis type <span class="text-danger">*</span></label>
+    <select class="form-select" id="thesis_type" name="thesis_type" required>
+      <option value="">— Select —</option>
+      {% for tt in thesis_type_choices %}
+      <option value="{{ tt }}" {% if (thesis and thesis.thesis_type and thesis.thesis_type.value == tt) or thesis_type|default('') == tt %}selected{% endif %}>{{ tt }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="program_id" class="form-label">Program <span class="text-danger">*</span></label>
+    <select class="form-select" id="program_id" name="program_id" required>
+      <option value="">— Select program —</option>
+      {% for p in programs %}
+      <option value="{{ p.id }}" data-university-id="{{ p.university_id }}" {% if (thesis and thesis.program_id == p.id) or program_id|default('')|string == p.id|string %}selected{% endif %}>{{ p.name }}{% if p.level is defined and p.level %} ({{ p.level.value }}){% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="advisor_id" class="form-label">Advisor <span class="text-danger">*</span></label>
+    <select class="form-select" id="advisor_id" name="advisor_id" required>
+      <option value="">— Select advisor —</option>
+      {% for a in advisors %}
+      <option value="{{ a.id }}" data-university-id="{{ a.university_id }}" {% if (thesis and thesis.advisor_id == a.id) or advisor_id|default('')|string == a.id|string %}selected{% endif %}>{{ a.full_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="co_advisor_id" class="form-label">Co-advisor</label>
+    <select class="form-select" id="co_advisor_id" name="co_advisor_id">
+      <option value="">— None —</option>
+      {% for a in advisors %}
+      <option value="{{ a.id }}" data-university-id="{{ a.university_id }}" {% if (thesis and thesis.co_advisor_id == a.id) or co_advisor_id|default('')|string == a.id|string %}selected{% endif %}>{{ a.full_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary">{% if thesis %}Save{% else %}Create Thesis{% endif %}</button>
+    {% if thesis %}
+    <a href="/web/theses/{{ thesis.id }}" class="btn btn-outline-secondary">Cancel</a>
+    <a href="/web/graduates/{{ thesis.person_id }}" class="btn btn-outline-secondary">Back to Graduate</a>
+    {% else %}
+    <a href="{{ cancel_url|default('/web/theses') }}" class="btn btn-outline-secondary">Cancel</a>
+    {% endif %}
+  </div>
+</form>
+
+<script>
+(function() {
+  var programSelect = document.getElementById('program_id');
+  var advisorSelect = document.getElementById('advisor_id');
+  var coAdvisorSelect = document.getElementById('co_advisor_id');
+  if (!programSelect || !advisorSelect || !coAdvisorSelect) return;
+
+  function filterAdvisorsByUniversity(universityId) {
+    var advOpts = advisorSelect.querySelectorAll('option[data-university-id]');
+    var coOpts = coAdvisorSelect.querySelectorAll('option[data-university-id]');
+    advOpts.forEach(function(opt) {
+      opt.style.display = (universityId === '' || String(opt.getAttribute('data-university-id')) === String(universityId)) ? '' : 'none';
+      if (opt.selected && opt.style.display === 'none') { advisorSelect.value = ''; }
+    });
+    coOpts.forEach(function(opt) {
+      opt.style.display = (universityId === '' || String(opt.getAttribute('data-university-id')) === String(universityId)) ? '' : 'none';
+      if (opt.selected && opt.style.display === 'none') { coAdvisorSelect.value = ''; }
+    });
+  }
+
+  programSelect.addEventListener('change', function() {
+    var sel = programSelect.options[programSelect.selectedIndex];
+    filterAdvisorsByUniversity(sel && sel.getAttribute('data-university-id') ? sel.getAttribute('data-university-id') : '');
+  });
+  // Initial state when editing (program already selected)
+  var sel = programSelect.options[programSelect.selectedIndex];
+  filterAdvisorsByUniversity(sel && sel.getAttribute('data-university-id') ? sel.getAttribute('data-university-id') : '');
+})();
+</script>
+{% endblock %}

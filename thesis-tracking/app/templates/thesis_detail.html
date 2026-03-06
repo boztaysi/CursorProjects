@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Thesis #{{ thesis.id }} – Graduate Tracking{% endblock %}
+{% block content %}
+<h1 class="mb-4">Thesis #{{ thesis.id }}</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Graduate</dt>
+      <dd class="col-sm-9"><a href="/web/graduates/{{ thesis.person_id }}">{{ thesis.person.full_name or 'Person #' ~ thesis.person_id }}</a></dd>
+      <dt class="col-sm-3">Year</dt>
+      <dd class="col-sm-9">{{ thesis.year }}</dd>
+      <dt class="col-sm-3">Title (TR)</dt>
+      <dd class="col-sm-9">{{ thesis.title_tr or '—' }}</dd>
+      <dt class="col-sm-3">Title (EN)</dt>
+      <dd class="col-sm-9">{{ thesis.title_en or '—' }}</dd>
+      <dt class="col-sm-3">Type</dt>
+      <dd class="col-sm-9">{{ thesis.thesis_type.value if thesis.thesis_type else '—' }}</dd>
+      <dt class="col-sm-3">Language</dt>
+      <dd class="col-sm-9">{{ thesis.language or '—' }}</dd>
+      <dt class="col-sm-3">Program</dt>
+      <dd class="col-sm-9">{{ thesis.program.name if thesis.program else '—' }}</dd>
+      <dt class="col-sm-3">Advisor</dt>
+      <dd class="col-sm-9">{{ thesis.advisor.full_name if thesis.advisor else '—' }}</dd>
+      <dt class="col-sm-3">Co-advisor</dt>
+      <dd class="col-sm-9">{{ thesis.co_advisor.full_name if thesis.co_advisor else '—' }}</dd>
+    </dl>
+  </div>
+</div>
+
+{% if can_edit %}
+<p>
+  <a href="/web/theses/{{ thesis.id }}/edit" class="btn btn-primary">Edit</a>
+  <form method="post" action="/web/theses/{{ thesis.id }}/delete" class="d-inline" onsubmit="return confirm('Delete this thesis?');">
+    <button type="submit" class="btn btn-outline-danger">Delete</button>
+  </form>
+</p>
+{% endif %}
+
+<p class="mt-4">
+  <a href="/web/theses" class="btn btn-outline-secondary">← Back to Theses</a>
+  <a href="/web/graduates/{{ thesis.person_id }}" class="btn btn-outline-secondary">Back to Graduate</a>
+</p>
+{% endblock %}

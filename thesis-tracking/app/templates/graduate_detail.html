@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ person.full_name or 'Person #' ~ person.id }} – Graduate Tracking{% endblock %}
+{% block content %}
+<h1 class="mb-4">{{ person.full_name or 'Person #' ~ person.id }}</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-2">ID</dt>
+      <dd class="col-sm-10">{{ person.id }}</dd>
+      <dt class="col-sm-2">Full name</dt>
+      <dd class="col-sm-10">{{ person.full_name or '—' }}</dd>
+      <dt class="col-sm-2">Birth year</dt>
+      <dd class="col-sm-10">{{ person.birth_year or '—' }}</dd>
+      <dt class="col-sm-2">ORCID</dt>
+      <dd class="col-sm-10">{{ person.orcid or '—' }}</dd>
+      <dt class="col-sm-2">LinkedIn</dt>
+      <dd class="col-sm-10">{% if person.linkedin_url %}<a href="{{ person.linkedin_url }}" target="_blank" rel="noopener">{{ person.linkedin_url }}</a>{% else %}—{% endif %}</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h5 mb-0">Tezler</h2>
+  {% if can_edit %}
+  <a href="/web/graduates/{{ person.id }}/theses/new" class="btn btn-primary">Yeni Tez Ekle</a>
+  {% endif %}
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 g-4">
+  {% for t in theses %}
+  <div class="col">
+    <div class="card h-100 shadow-sm thesis-card">
+      <div class="card-body">
+        <div class="d-flex flex-wrap gap-1 mb-2">
+          <span class="badge bg-secondary">{{ t.program_name }}</span>
+          {% if t.program_level != '—' %}<span class="badge bg-info">{{ t.program_level }}</span>{% endif %}
+          <span class="badge bg-primary">{{ t.thesis_type }}</span>
+        </div>
+        <p class="mb-1 text-muted small">
+          <i class="bi bi-calendar3"></i> {{ t.year }}
+        </p>
+        <h6 class="card-title">{{ t.title_tr }}</h6>
+        {% if t.title_en and t.title_en != '—' %}<p class="card-text small text-muted">{{ t.title_en }}</p>{% endif %}
+        <p class="mb-1 small"><i class="bi bi-person"></i> {{ t.advisor_name }}</p>
+        {% if t.co_advisor_name and t.co_advisor_name != '—' %}<p class="mb-2 small"><i class="bi bi-person-plus"></i> {{ t.co_advisor_name }}</p>{% endif %}
+        <div class="mt-2">
+          <a href="/web/theses/{{ t.id }}" class="btn btn-sm btn-outline-primary">Görüntüle</a>
+          {% if can_edit %}
+          <a href="/web/theses/{{ t.id }}/edit" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+          <form method="post" action="/web/theses/{{ t.id }}/delete" class="d-inline" onsubmit="return confirm('Bu tezi silmek istediğinize emin misiniz?');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<p class="mt-4">
+  <a href="/web/graduates" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Mezunlara Dön</a>
+</p>
+{% endblock %}

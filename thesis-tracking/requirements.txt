@@ -1,0 +1,23 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# Database (MySQL)
+sqlalchemy==2.0.36
+asyncmy==0.2.9
+pymysql==1.1.1
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Config & validation
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# Web UI (Jinja2, session)
+jinja2==3.1.4
+itsdangerous==2.2.0
+
+# Dev
+alembic==1.14.0
