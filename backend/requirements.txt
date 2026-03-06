@@ -1,0 +1,18 @@
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.17
+
+# Auth: JWT + password hashing (Argon2 only)
+python-jose[cryptography]==3.3.0
+passlib[argon2]==1.7.4
+argon2-cffi>=23.1.0
+cryptography>=3.4.8
+
+# Database
+sqlalchemy==2.0.36
+pymysql==1.1.1
+
+# Config & validation
+pydantic==2.10.2
+pydantic-settings==2.6.1

@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>İTÜ | Yeni Nesil Öğrenci Bilgi Sistemi</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link href="//uicc.itu.edu.tr/portal/v3.0/css/segoe-ui.css" rel="stylesheet">
+    <link href="//uicc.itu.edu.tr/portal/v3.0/css/all.css" rel="stylesheet" />
+    <link href="/akademisyen/css/site.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="//uicc.itu.edu.tr/metronic/admin/plugins/bootstrap-datepicker/css/datepicker.css" />
+
+    <link rel="stylesheet" type="text/css" href="//uicc.itu.edu.tr/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css" />
+
+    <link rel="stylesheet" href="https://uicc.itu.edu.tr/plugins/jqwidgets-10.1.6/styles/jqx.base.css" type="text/css" />
+    <link rel="stylesheet" href="https://uicc.itu.edu.tr/plugins/jqwidgets-10.1.6/styles/jqx.metro.css" type="text/css" />
+    <link href="//uicc.itu.edu.tr/plugins/fontawesome-5.15.4/css/all.min.css" rel="stylesheet" />
+    <link href="/akademisyen/fonts/icomoon-v1.0/style.css" rel="stylesheet" />
+    
+    <!--HEADCSS-->
+    <!--HEADSCRIPT-->
+
+    <script src="//uicc.itu.edu.tr/plugins/jquery-1.12.4/jquery.min.js"></script>
+    <script src="//uicc.itu.edu.tr/plugins/bootstrap-3.3.7/js/bootstrap.min.js"></script>
+    <script src="//uicc.itu.edu.tr/plugins/select2-4.0.3/js/select2.full.min.js"></script>
+    <script src="/akademisyen/js/select2.custom.position.js"></script>
+    <script src="/akademisyen/js/toolkit.js?2023_05&amp;v=HoEE4IxaS7_5F1x-dgl82rcicKlgGIiNUS1Bxi2IA58"></script>
+    <!--Sinif End-->
+
+    <script src="https://uicc.itu.edu.tr/plugins/jqwidgets-10.1.6/jqx-all.js"></script>
+    <script type="text/javascript" src="https://uicc.itu.edu.tr/plugins/jqwidgets-10.1.6/jqxcore.js"></script>
+    <script type="text/javascript" src="https://uicc.itu.edu.tr/plugins/jqwidgets-10.1.6/jqxdata.export.js"></script>
+    <script type="text/javascript" src="https://uicc.itu.edu.tr/plugins/jqwidgets-10.1.6/jqxexport.js"></script>
+    <script src="/akademisyen/js/jszip.min.js"></script>
+
+    <script src="//uicc.itu.edu.tr/portal/v3.0/js/jquery.nyroModal.custom.js?v=20170925"></script>
+    <script src="//uicc.itu.edu.tr/portal/v3.0/js/intro-custom.js?v=20170925"></script>
+    <script src="//uicc.itu.edu.tr/portal/v3.0/js/navbar.js?v=20170925"></script>
+    <script src="//uicc.itu.edu.tr/portal/v3.0/js/portal.js?v=20170925"></script>
+    <script src="//uicc.itu.edu.tr/portal/v3.0/js/app.js?v=20170925"></script>
+    <script src="//uicc.itu.edu.tr/portal/v3.0/js/joker-app.js?v=20180405"></script>
+    <script src="//uicc.itu.edu.tr/plugins/moment.js-2.19.3/moment.min.js"></script>
+    <script src="//uicc.itu.edu.tr/plugins/moment.js-2.19.3/locale/tr.js"></script>
+    <script src="//uicc.itu.edu.tr/plugins/autoresize-4.0.0/autosize.min.js"></script>
+    <script src="//uicc.itu.edu.tr/metronic/admin/plugins/jquery.blockui.min.js?v=20200831"></script>
+    <script src="/akademisyen/js/highcharts.src.js"></script>
+    <script src="/akademisyen/js/no-data-to-display.js"></script>
+    <!-- clockpicker start -->
+
+    <link rel="stylesheet" href="https://uicc.itu.edu.tr/plugins/clockpicker/src/clockpicker.css" type="text/css" />
+    <script src="//uicc.itu.edu.tr/plugins/clockpicker/src/clockpicker.js"></script>
+
+
+    <!-- clockpicker end -->
+    <script src="/akademisyen/js/site.js?v=CQgU9TsEKBc_KpNLnj_IdPCMyCPh5JowYBL2aqbovEo"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            App.getHelpLink();
+        });
+        $(function () {
+            galileo.closeModal();
+            galileo.loadModal();
+            galileo.initDatePicker();
+            galileo.initDateTimePicker();
+        });
+    </script>
+
+    <script type="text/javascript" src="//uicc.itu.edu.tr/metronic/admin/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script type="text/javascript" src="//uicc.itu.edu.tr/metronic/admin/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.tr.js"></script>
+    <script type="text/javascript" src="//uicc.itu.edu.tr/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js"></script>
+    <script type="text/javascript" src="//uicc.itu.edu.tr/plugins/bootstrap-datetimepicker/js/locales/bootstrap-datetimepicker.tr.js"></script>
+
+    <style type="text/css">
+        .form-panel .btn {
+            margin-left: 4px;
+        }
+
+        .clockpicker-popover {
+            z-index: 1102;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <nav class="navbar navbar-default navbar-static-top" role="navigation" style="margin-bottom: 0">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/akademisyen">
+                </a>
+            </div>
+            <ul class="nav navbar-top-links navbar-right">
+                <li>
+                    <form method="post" action="/akademisyen/Home/SetLanguageSettings?returnUrl=~%2FOgrenci%2FDetail%2F181683">
+                        <select name="culture" onchange="this.form.submit();" class="form-control" data-val="true" data-val-required="The Name field is required." id="culture_RequestCulture_UICulture_Name">
+                        <option selected="selected" value="tr-TR">T&#xFC;rk&#xE7;e</option>
+<option value="en-US">&#x130;ngilizce</option>
+</select>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8EsD0bklXnVOlTWRJl3faD7Mol90wqowgLY1vbeML_KowwwTzx3L600bFU8vxOFwTPy8NK4Kn2LbWhWmif1PeI47OtyJKKk8gFDYi_dusi4c2JlYB79IW0p21a5QZdnjmS82NnkTqsNIUF3Rh5sF77azQ8a3H4JGtwwq1zHoQKs0v0bXuEhurozSLGCQM9FYaw" /></form>
+                </li>
+                <li class="dropdown user">
+                    <img src="" data-url="/akademisyen/Home/GetUserPhoto" class="user-photo" /><span>Ba&#x15F;ar &#xD6;ztay&#x15F;i</span>
+                </li>
+
+                <li class="dropdown" style="display: none;">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#" aria-expanded="false">
+                        <i class="icon-profile"></i>
+                        <div class="badge"><span>9</span></div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-notification">
+                        <li>
+                            <a>
+                                Öğrenci Bilgi Sistemi yetkileriniz aşağıdaki gibidir.
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+
+
+                <li class="dropdown" style="display: none;">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#" aria-expanded="false">
+                        <i class="icon-bell"></i>
+                        <div class="badge"><span>9</span></div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-notification">
+                        <li>
+                            <a href="#">
+                                Tüm Bildirimleri Okundu Olarak İşaretle
+                                <span class="pull-right text-muted">
+                                    (10)
+                                </span>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li class="unread">
+                            <a href="#">
+                                <div>
+                                    <strong>Ninova</strong>
+                                    <span class="pull-right text-muted">
+                                        10 şub. 14:00
+                                    </span>
+                                </div>
+                                <div>Lorem ipsum dolor sit amet, duis summo mnesarum ut pri. Qui labore reprehendunt...</div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li class="unread">
+                            <a href="#">
+                                <div>
+                                    <strong>İTÜ Kart İşlemleri</strong>
+                                    <span class="pull-right text-muted">
+                                        10 şub. 09:22
+                                    </span>
+                                </div>
+                                <div>Vivendo apeirian ut eam 5.00TL  Ut est ullum ludus, mea ut modo antiopam delic...</div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li class="read">
+                            <a href="#">
+                                <div>
+                                    <strong>İTÜ Kart İşlemleri</strong>
+                                    <span class="pull-right text-muted">
+                                        10 şub. 09:22
+                                    </span>
+                                </div>
+                                <div>Vivendo apeirian ut eam 5.00TL  Ut est ullum ludus, mea ut modo antiopam delic...</div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a class="text-center" href="#">
+                                Tümünü Gör
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#" aria-expanded="false">
+                        <i class="icon-logout"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li>
+                            <a href="/akademisyen/Auth/Logout">Oturumu Kapat</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div role="navigation">
+                
+                <div id="platformDiv" style="text-align: center;">
+                    <strong id="platformText" style="font-size: xxx-large;"></strong>
+                    <script>
+                        
+                        try {
+                            let hostname = location.hostname;
+                                          
+                            if (hostname.includes("-beta")){
+                                document.getElementById("platformDiv").remove();
+                            }
+                            else{
+                                let platformName = hostname.replace(".itu.edu.tr", "")
+                                                              .replace(".cc", "")
+                                                              .replace("galileo.", "")
+                                                              .replace("obs", "");
+                                
+                                document.getElementById("platformText").innerText = platformName;
+                            }
+                        }
+                        catch (e){
+                            console.log(e);
+                            document.getElementById("platformText").innerText = "";
+                        }
+                    
+                    </script>
+                </div>
+                
+                <div class="navbar-collapse">
+                    <div id="sidebar" class="sidebar">
+                        <div id="left-nav-search">
+                        </div>
+                        <div class="user">
+                            <img src="" data-url="/akademisyen/Home/GetUserPhoto" class="media-object user-photo" alt="">
+                            <div class="info">
+                                <h4> Ba&#x15F;ar &#xD6;ztay&#x15F;i</h4>
+                            </div>
+                        </div>
+                        <div class="sidebar-wrapper">
+                            <div id="main-nav">
+                                <ul>
+                                        <li><a  data-nav="nav1" href="javascript:void(0);" onclick="location.href='/akademisyen/Home'"><i class="icon icon-nav-view"></i><span>Ana G&#xF6;r&#xFC;n&#xFC;m</span></a></li>
+                                        <li><a class=active data-nav="nav3" href="javascript:void(0);" onclick="location.href='/akademisyen/Ogrenci'"><i class="icon icon-nav-profile"></i><span>&#xD6;&#x11F;renci Y&#xF6;netimi</span></a></li>
+                                    <li>
+                                        <a data-nav="nav42" href="/akademisyen/Auth/Logout2">
+                                            <i class="icon icon-list" style="padding: 5px 10px 5px 15px;"></i>
+                                            <span class="span-left">Yetki De&#x11F;i&#x15F;tir</span>
+                                        </a>
+                                    </li>
+                                    <li><a target="_blank" href="https://uicc.itu.edu.tr/kepler/files/Kepler-Akademisyen.pdf"><i class="icon icon-nav-ebys"></i><span>Uygulama Dok&#xFC;man&#x131;</span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="page-wrapper">
+            <div class="joker-ui-41">
+                
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>&#xD6;&#x11F;renci Detay  - Yal&#xE7;&#x131;n Pa&#x15F;aalio&#x11F;lu</h2>
+    </div>
+</div>
+<ol class="breadcrumb">
+    <li><a href="/akademisyen/">Ana G&#xF6;r&#xFC;n&#xFC;m</a></li>
+        <li><a class="breadcrumb-item" href="/akademisyen">Akademisyen Y&#xF6;netim Paneli</a></li>
+        <li><a class="breadcrumb-item" href="/akademisyen/Ogrenci">&#xD6;&#x11F;renci Y&#xF6;netimi</a></li>
+    <li class="active">&#xD6;&#x11F;renci Detay  - Yal&#xE7;&#x131;n Pa&#x15F;aalio&#x11F;lu</li>
+</ol>
+
+<div class="default">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Ki&#x15F;isel Bilgiler</h3>
+            </div>
+            <div class="panel-body form-panel form-panel-1c1k3v">
+                <div class="default">
+                    <div class="row clearfix">
+                        <div class="col-md-2">
+                            <img width="150" class="ogrenciPhoto" data-id="181683" />
+                        </div>
+                        <div class="col-md-5">
+                            <div class="data-control">
+                                <label class="data-control-label">&#xD6;&#x11F;renci No</label>
+                                <div class="data-control-element">
+                                    <span class="form-control border-shadow-none">507241132</span>
+                                </div>
+                            </div>
+                            <div class="data-control">
+                                <label class="data-control-label">Ad&#x131;</label>
+                                <div class="data-control-element">
+                                    <span class="form-control border-shadow-none">Yal&#xE7;&#x131;n</span>
+                                </div>
+                            </div>
+                            <div class="data-control">
+                                <label class="data-control-label">Cinsiyet</label>
+                                <div class="data-control-element">
+                                    <span class="form-control border-shadow-none">Erkek</span>
+                                </div>
+                            </div>
+                                <div class="data-control">
+                                    <label class="data-control-label">Uyruk</label>
+                                    <div class="data-control-element">
+                                        <span class="form-control border-shadow-none">T&#xFC;rkiye Cumhuriyeti</span>
+                                    </div>
+                                </div>
+                            
+                        </div>
+                        <div class="col-md-5">
+                            <div class="data-control">
+                                <label class="data-control-label">TC Kimlik No</label>
+                                <div class="data-control-element">
+                                    <span class="form-control border-shadow-none">13637944524</span>
+                                </div>
+                            </div>
+                            <div class="data-control">
+                                <label class="data-control-label">Soyad&#x131;</label>
+                                <div class="data-control-element">
+                                    <span class="form-control border-shadow-none">Pa&#x15F;aalio&#x11F;lu</span>
+                                </div>
+                            </div>
+                            <div class="data-control">
+                                <label class="data-control-label">Do&#x11F;um Tarihi</label>
+                                <div class="data-control-element">
+                                    <span class="form-control border-shadow-none">09.08.1999</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div id="tab-detail">
+                <ul class="nav nav-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tabGenelBilgiler" data-url="/akademisyen/Ogrenci/_GenelBilgi/181683">Genel Bilgiler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tabKayitDurum" data-url="/akademisyen/Ogrenci/_OgrenciKayitDurum/181683">Kay&#x131;t Durumu</a>
+                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tabDersTaslak" data-url="/akademisyen/Ogrenci/_Taslak?ogrenciId=181683">
+                                Ders Kay&#x131;t Tasla&#x11F;&#x131;
+                            </a>
+                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tabSinifList" data-url="/akademisyen/Ogrenci/_SinifList/181683">Dersler</a>
+                    </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#tabTranskript" data-url="/akademisyen/Ogrenci/_TranskriptOnizleme?ogrenciNo=507241132">Transkript</a>
+                            </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#tabMezuniyetimeNeKaldi" data-url="/akademisyen/Ogrenci/_MezuniyetimeNeKaldi/190497">Mezuniyetime Ne Kald&#x131;</a>
+                                </li>
+                    
+                </ul>
+                <div class="tab-content" id="dvPartialView">
+                </div>
+            </div>
+</div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!--BOTTOMSCRIPT-->
+    <script src="//uicc.itu.edu.tr/portal/v3.0/js/sidebar.js"></script>
+    <script src="/akademisyen/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="/akademisyen/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    
+    <script src="/akademisyen/js/modules/ogrenci.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            ogrenci.initOgrenciLanguageSettings(
+                "",
+                ["Dönem", "CRN", "Ders Kodu", "Ders", "Tarih", "Kredi"
+                    , "AKTS", "Harf Notu", "Ders Saati", "Eklenme Tarihi"],
+                "Öğrenci Ders Listesi"
+            );
+            ogrenci.getStudentPhoto('/akademisyen/Ogrenci/GetStudentPhoto');
+            galileo.tabChange("tabGenelBilgiler");
+        });
+    </script>
+
+</body>
+</html>
+
+<script type="text/javascript">
+    galileo.initUserPhoto();
+    galileo.initLanguageSettings(
+        "tr",
+        "Se&#xE7;",
+        "L&#xFC;tfen Bekleyin",
+        "T&#xFC;m&#xFC;",
+        "Gruplamak istedi&#x11F;iniz kolonun ba&#x15F;l&#x131;&#x11F;&#x131;n&#x131; s&#xFC;r&#xFC;kleyip bu alana b&#x131;rak&#x131;n&#x131;z.",
+        "Görüntülenecek bilgi bulunmamaktadır.",
+        "Görüntülenen Satır Sayısı:",
+        "Excel'e Aktar",
+        "Seçiniz",
+        "dd.mm.yyyy",
+        "Sırala (Artan)",
+        "Sırala (Azalan)",
+        "Sıralamayı Kaldır",
+        "Sütuna Göre Grupla",
+        "Gruplamayı Kaldır"
+    );
+</script>
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '/akademisyen/Home/SurecYonetimiYetkiKontrol',
+            type: 'GET',
+            success: function (response) {
+                if (response.statusCode != 1) {
+                        response.forEach(function (item) {
+                        var urlSurecYetki = item.surecYetkiUrl;
+                        var yetkiAnahtari = item.yetkiAnahtari;
+                        var yetkiAdi = item.yetkiAdi
+                            var newHtmlMainNav = '<li><a href="' + urlSurecYetki + '"><i class="icon icon2-automation"></i><span>' + yetkiAdi  + '</span></a></li>';
+                        $('#main-nav ul').append(newHtmlMainNav);
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+
+            }
+        });
+    });
+</script>
