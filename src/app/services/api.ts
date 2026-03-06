@@ -1,13 +1,17 @@
 /**
  * API Service for Graduate Management System (Vite).
- * Uses import.meta.env.VITE_API_BASE_URL (default http://127.0.0.1:8010).
- * API root = VITE_API_BASE_URL + "/api"
+ * - In development: uses relative "/api" so Vite proxy forwards to backend (same-origin, no permission prompts).
+ * - In production: set VITE_API_URL to your API base (e.g. "https://your-api.com/api").
  */
 
-const API_BASE_URL =
-  (import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8010").replace(/\/$/, "") + "/api";
+const raw = (import.meta.env as any).VITE_API_URL as string | undefined;
+const API_BASE_URL = (raw ?? (import.meta.env.DEV ? "/api" : "")).replace(/\/$/, "");
 
-/** Base URL for the API (e.g. http://127.0.0.1:8010/api). Export for use as fetch client base. */
+if (!API_BASE_URL) {
+  throw new Error("VITE_API_URL is not set. For production builds, set it in your .env file.");
+}
+
+/** Base URL for the API (e.g. http://127.0.0.1:8000/api). Export for use as fetch client base. */
 export const apiBaseUrl = API_BASE_URL;
 
 /** Fetch-based client: GET/POST/etc. with auth header. */
